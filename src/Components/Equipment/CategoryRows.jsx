@@ -4,8 +4,8 @@ import { categories } from "../../data/categories";
 function CategoryRows() {
   return (
     <>
-      {categories.map(({ name, icon }) => (
-        <CategoryRow key={name} name={name} icon={icon} />
+      {categories.map(({ id, name, icon }) => (
+        <CategoryRow key={id} name={name} icon={icon} />
       ))}
     </>
   );

@@ -33,7 +33,7 @@ function CategoryTable({ categories, onEdit, onDelete }) {
           ) : (
             categories.map((category) => (
               <CategoryTableRow
-                key={category.name}
+                key={category.id}
                 category={category}
                 onEdit={onEdit}
                 onDelete={onDelete}
