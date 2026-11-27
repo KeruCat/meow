@@ -11,3 +11,13 @@ export async function getBookings({ status, limit, signal } = {}) {
 
   return response.json();
 }
+
+// PATCH /bookings/:id — меняет только статус заказа
+export async function updateBookingStatus(id, status) {
+  const response = await request(`/bookings/${id}`, {
+    method: "PATCH",
+    body: { status },
+  });
+
+  return response.json();
+}

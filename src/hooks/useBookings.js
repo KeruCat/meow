@@ -18,7 +18,6 @@ export function useBookings({ status, limit } = {}) {
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
       });
-
     return () => controller.abort();
   }, [status, limit, attempt]);
 
@@ -28,5 +27,5 @@ export function useBookings({ status, limit } = {}) {
     setAttempt((n) => n + 1);
   }
 
-  return { bookings, loading, error, reload };
+  return { bookings, setBookings, loading, error, reload };
 }

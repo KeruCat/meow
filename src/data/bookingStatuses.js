@@ -18,5 +18,26 @@ export const BOOKING_STATUSES = {
   },
 };
 
-// Статусы, при которых бронирование ещё в работе
+
 export const ACTIVE_STATUSES = ["new", "confirmed", "issued"];
+
+export const STATUS_ACTIONS = {
+  new: [
+    { status: "confirmed", label: "Подтвердить" },
+    { status: "cancelled", label: "Отменить", danger: true },
+  ],
+  confirmed: [
+    { status: "issued", label: "Выдать" },
+    { status: "cancelled", label: "Отменить", danger: true },
+  ],
+  issued: [{ status: "returned", label: "Принять возврат" }],
+  returned: [],
+  cancelled: [],
+};
+
+export const STATUS_NOTICES = {
+  confirmed: "Заказ подтверждён",
+  issued: "Оборудование выдано",
+  returned: "Возврат оформлен",
+  cancelled: "Заказ отменён",
+};

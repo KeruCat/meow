@@ -4,6 +4,8 @@ function ConfirmDialog({
   title,
   message,
   confirmLabel = "Удалить",
+  busyLabel = "Удаляем…",
+  cancelLabel,
   busy = false,
   error = "",
   onConfirm,
@@ -25,7 +27,7 @@ function ConfirmDialog({
           onClick={onCancel}
           className="rounded-lg border border-line px-4 py-2 text-sm text-ink transition-colors hover:border-accent hover:text-accent"
         >
-          {onConfirm ? "Отмена" : "Понятно"}
+          {cancelLabel ?? (onConfirm ? "Отмена" : "Понятно")}
         </button>
 
         {onConfirm && (
@@ -35,7 +37,7 @@ function ConfirmDialog({
             disabled={busy}
             className="rounded-lg bg-red-500 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-red-400 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {busy ? "Удаляем…" : confirmLabel}
+            {busy ? busyLabel : confirmLabel}
           </button>
         )}
       </div>
