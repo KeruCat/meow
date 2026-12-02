@@ -10,6 +10,7 @@ import RegisterPage from "./Pages/RegisterPage.jsx";
 import NotFoundPage from "./Pages/NotFoundPage.jsx";
 import AdminPage from "./Pages/AdminPage.jsx";
 import AdminEquipmentPage from "./Pages/AdminEquipmentPage.jsx";
+import AdminEquipmentListPage from "./Pages/AdminEquipmentListPage.jsx";
 import AdminCategoriesPage from "./Pages/AdminCategoriesPage.jsx";
 import AdminBookingsPage from "./Pages/AdminBookingsPage.jsx";
 import AdminClientsPage from "./Pages/AdminClientsPage.jsx";
@@ -30,7 +31,8 @@ function App() {
 
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminPage />} />
-          <Route path="equipment" element={<AdminEquipmentPage />} />
+          <Route path="equipment" element={<AdminEquipmentListPage />} />
+          <Route path="equipment/add" element={<AdminEquipmentPage />} />
           <Route path="categories" element={<AdminCategoriesPage />} />
           <Route path="bookings" element={<AdminBookingsPage />} />
           <Route path="clients" element={<AdminClientsPage />} />

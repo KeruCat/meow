@@ -26,3 +26,16 @@ export async function getEquipmentCount({ category, signal } = {}) {
 
   return Number(total);
 }
+export async function createEquipment(data) {
+  const response = await request("/equipment", { method: "POST", body: data });
+  return response.json();
+}
+
+export async function patchEquipment(id, changes) {
+  const response = await request(`/equipment/${id}`, { method: "PATCH", body: changes });
+  return response.json();
+}
+
+export async function deleteEquipment(id) {
+  await request(`/equipment/${id}`, { method: "DELETE" });
+}

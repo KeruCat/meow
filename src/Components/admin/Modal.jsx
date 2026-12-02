@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { X } from "lucide-react";
 
-function Modal({ title, onClose, children }) {
+function Modal({ title, onClose, children, maxWidth = "max-w-md" }) {
   useEffect(() => {
     function handleKeyDown(e) {
       if (e.key === "Escape") onClose();
@@ -25,7 +25,7 @@ function Modal({ title, onClose, children }) {
     >
       <div className="absolute inset-0 bg-black/70" onClick={onClose}></div>
 
-      <div className="relative w-full max-w-md rounded-xl border border-line bg-card p-6">
+      <div className={`relative max-h-[calc(100vh-2rem)] w-full ${maxWidth} overflow-y-auto rounded-xl border border-line bg-card p-6`}>
         <div className="flex items-start justify-between gap-4">
           <h2 className="text-lg font-bold text-ink">{title}</h2>
 
