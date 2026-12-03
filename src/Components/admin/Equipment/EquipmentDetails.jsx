@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ImageOff } from "lucide-react";
 import { formatPrice } from "../../../utils/format";
+import { resolveImageUrl } from "../../../api/http";
 
 function EquipmentDetails({ equipment }) {
   const [imageFailed, setImageFailed] = useState(false);
@@ -11,7 +12,7 @@ function EquipmentDetails({ equipment }) {
       <div className="mb-5 flex min-h-40 items-center justify-center overflow-hidden rounded-xl border border-line bg-page">
         {hasImage ? (
           <img
-            src={equipment.image}
+            src={resolveImageUrl(equipment.image)}
             alt={equipment.name}
             className="max-h-64 w-full object-contain"
             onError={() => setImageFailed(true)}

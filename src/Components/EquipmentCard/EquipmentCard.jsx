@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { CalendarCheck } from "lucide-react";
+import { resolveImageUrl } from "../../api/http";
 
 function EquipmentCard({ id, name, category, image, pricePerDay, available, total, minDays }) {
   const href = `/equipment/${id}`;
@@ -9,7 +10,7 @@ function EquipmentCard({ id, name, category, image, pricePerDay, available, tota
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card transition-colors hover:border-accent">
       <Link to={href} className="block aspect-[4/3] overflow-hidden bg-page">
         <img
-          src={image}
+          src={resolveImageUrl(image)}
           alt={name}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />

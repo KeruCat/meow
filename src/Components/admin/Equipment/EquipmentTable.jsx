@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Eye, Image as ImageIcon, Pencil, Trash2 } from "lucide-react";
 import { formatPrice } from "../../../utils/format";
+import { resolveImageUrl } from "../../../api/http";
 
 const columns = [
   { label: "ID", align: "text-left" },
@@ -22,7 +23,7 @@ function EquipmentThumbnail({ item }) {
 
   return (
     <img
-      src={item.image}
+      src={resolveImageUrl(item.image)}
       alt=""
       loading="lazy"
       className="h-full w-full object-cover"
@@ -34,8 +35,8 @@ function EquipmentThumbnail({ item }) {
 function EquipmentTable({ equipment, onView, onEdit, onDelete, emptyText }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-line bg-card">
-      <table className="w-full min-w-[680px] text-sm">
-        <thead className="text-xs uppercase tracking-wider text-ink-muted">
+      <table className="w-full min-w-[980px] text-sm">
+        <thead className="bg-page/60 text-xs uppercase tracking-wider text-ink-muted">
           <tr>
             {columns.map(({ label, align }) => (
               <th key={label} scope="col" className={`px-4 py-3 font-medium ${align}`}>

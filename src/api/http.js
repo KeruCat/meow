@@ -33,3 +33,10 @@ export async function request(path, { method = "GET", body, signal } = {}) {
 
   return response;
 }
+// Изображения загружаются с API-сервера, а не с dev-сервера Vite.
+export function resolveImageUrl(image) {
+  if (!image || typeof image !== "string") return "";
+  if (/^(?:https?:|data:|blob:|\/\/)/i.test(image)) return image;
+  if (image.startsWith("/")) return `${API_URL}${image}`;
+  return image;
+}
