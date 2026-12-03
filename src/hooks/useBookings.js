@@ -1,31 +1,19 @@
-import { useEffect, useState } from "react";
-import { getBookings } from "../api/bookings";
+import { useCallback } from "react";
+import { bookingsApi } from "../api";
+import { useApiResource } from "./useApiResource";
 
 export function useBookings({ status, limit } = {}) {
-  const [bookings, setBookings] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [attempt, setAttempt] = useState(0);
+  const loader = useCallback(
+    (signal) => bookingsApi.getBookings({ status, limit, signal }),
+    [status, limit],
+  );
+  const resource = useApiResource(loader);
 
-  useEffect(() => {
-    const controller = new AbortController();
-
-    getBookings({ status, limit, signal: controller.signal })
-      .then(setBookings)
-      .catch((err) => {
-        if (err.name !== "AbortError") setError(err.message);
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
-    return () => controller.abort();
-  }, [status, limit, attempt]);
-
-  function reload() {
-    setLoading(true);
-    setError(null);
-    setAttempt((n) => n + 1);
-  }
-
-  return { bookings, setBookings, loading, error, reload };
+  return {
+    bookings: resource.data,
+    setBookings: resource.setData,
+    loading: resource.loading,
+    error: resource.error,
+    reload: resource.reload,
+  };
 }

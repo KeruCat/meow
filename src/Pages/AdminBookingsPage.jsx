@@ -9,7 +9,7 @@ import Loader from "../Components/Status/Loader";
 import ErrorMessage from "../Components/Status/ErrorMessage";
 import { useBookings } from "../hooks/useBookings";
 import { useEquipment } from "../hooks/useEquipment";
-import { updateBookingStatus } from "../api/bookings";
+import { bookingsApi } from "../api";
 import { STATUS_NOTICES } from "../data/bookingStatuses";
 import { filterBookings, getStatusCounts } from "../utils/bookings";
 
@@ -72,7 +72,7 @@ function AdminBookingsPage() {
     setActionError("");
 
     try {
-      const updated = await updateBookingStatus(booking.id, nextStatus);
+      const updated = await bookingsApi.updateBookingStatus(booking.id, nextStatus);
 
       setBookings((prev) => prev.map((item) => (item.id === updated.id ? updated : item)));
       setNotice(`${STATUS_NOTICES[nextStatus]}: заказ № ${booking.id}`);

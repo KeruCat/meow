@@ -1,5 +1,6 @@
 import { useState } from "react";
 import CategoryIcon from "../../CategoryIcon";
+import FormField from "../FormField";
 import { iconNames } from "../../../data/categoryIcons";
 
 function CategoryForm({
@@ -38,15 +39,16 @@ function CategoryForm({
     }
   }
 
-  const shownError = error || serverError;
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
-      <div>
-        <label htmlFor="category-name" className="text-sm font-medium text-ink">
-          Название
-        </label>
-
+      <FormField
+        id="category-name"
+        label="Название"
+        required
+        error={error}
+        helpText={!canRename ? "Название нельзя изменить, пока в категории есть оборудование." : ""}
+      >
         <input
           id="category-name"
           type="text"
@@ -56,15 +58,11 @@ function CategoryForm({
           disabled={!canRename}
           onChange={(e) => setName(e.target.value)}
           placeholder="Например, Видео"
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? "category-name-error" : undefined}
           className="mt-2 w-full rounded-lg border border-line bg-page px-3 py-2 text-sm text-ink outline-none placeholder:text-ink-muted/60 focus:border-accent disabled:cursor-not-allowed disabled:opacity-60"
         />
-
-        {!canRename && (
-          <p className="mt-1.5 text-xs text-ink-muted">
-            Название нельзя изменить, пока в категории есть оборудование.
-          </p>
-        )}
-      </div>
+      </FormField>
 
       <fieldset>
         <legend className="text-sm font-medium text-ink">Иконка</legend>
@@ -93,9 +91,9 @@ function CategoryForm({
         </div>
       </fieldset>
 
-      {shownError && (
+      {serverError && (
         <p role="alert" className="text-sm text-red-400">
-          {shownError}
+          {serverError}
         </p>
       )}
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getEquipmentCount } from "../api/equipment";
+import { equipmentApi } from "../api";
 
 export function useEquipmentCount() {
   const [count, setCount] = useState(null);
@@ -7,7 +7,7 @@ export function useEquipmentCount() {
   useEffect(() => {
     const controller = new AbortController();
 
-    getEquipmentCount({ signal: controller.signal })
+    equipmentApi.getEquipmentCount({ signal: controller.signal })
       .then(setCount)
       .catch(() => {});
 

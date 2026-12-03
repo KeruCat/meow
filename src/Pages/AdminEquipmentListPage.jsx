@@ -12,7 +12,7 @@ import Loader from "../Components/Status/Loader";
 import ErrorMessage from "../Components/Status/ErrorMessage";
 import { useEquipment } from "../hooks/useEquipment";
 import { useCategories } from "../hooks/useCategories";
-import { deleteEquipment, patchEquipment } from "../api/equipment";
+import { equipmentApi } from "../api";
 
 function AdminEquipmentListPage() {
   const navigate = useNavigate();
@@ -81,7 +81,7 @@ function AdminEquipmentListPage() {
     setActionError("");
 
     try {
-      const updated = await patchEquipment(editTarget.id, values);
+      const updated = await equipmentApi.updateEquipment(editTarget.id, values);
       setEditTarget(null);
       setNotice(`Изменения товара «${updated.name}» сохранены.`);
       reloadEquipment();
@@ -101,7 +101,7 @@ function AdminEquipmentListPage() {
     setActionError("");
 
     try {
-      await deleteEquipment(deleteTarget.id);
+      await equipmentApi.deleteEquipment(deleteTarget.id);
       setNotice(`Товар «${deleteTarget.name}» удалён.`);
       setDeleteTarget(null);
       reloadEquipment();

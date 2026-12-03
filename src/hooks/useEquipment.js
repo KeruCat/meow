@@ -1,32 +1,19 @@
-import { useEffect, useState } from "react";
-import { getEquipment } from "../api/equipment";
+import { useCallback } from "react";
+import { equipmentApi } from "../api";
+import { useApiResource } from "./useApiResource";
 
 export function useEquipment({ category, limit } = {}) {
-  const [equipment, setEquipment] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [attempt, setAttempt] = useState(0);
+  const loader = useCallback(
+    (signal) => equipmentApi.getEquipment({ category, limit, signal }),
+    [category, limit],
+  );
+  const resource = useApiResource(loader);
 
-  useEffect(() => {
-    const controller = new AbortController();
-
-    getEquipment({ category, limit, signal: controller.signal })
-      .then(setEquipment)
-      .catch((err) => {
-        if (err.name !== "AbortError") setError(err.message);
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
-
-    return () => controller.abort();
-  }, [category, limit, attempt]);
-
-  function reload() {
-    setLoading(true);
-    setError(null);
-    setAttempt((n) => n + 1);
-  }
-
-  return { equipment, loading, error, reload };
+  return {
+    equipment: resource.data,
+    setEquipment: resource.setData,
+    loading: resource.loading,
+    error: resource.error,
+    reload: resource.reload,
+  };
 }

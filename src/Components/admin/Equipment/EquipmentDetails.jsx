@@ -1,29 +1,22 @@
-import { useState } from "react";
 import { ImageOff } from "lucide-react";
+import ImageWithFallback from "../../Shared/ImageWithFallback";
 import { formatPrice } from "../../../utils/format";
-import { resolveImageUrl } from "../../../api/http";
 
 function EquipmentDetails({ equipment }) {
-  const [imageFailed, setImageFailed] = useState(false);
-  const hasImage = Boolean(equipment.image) && !imageFailed;
-
   return (
     <div>
-      <div className="mb-5 flex min-h-40 items-center justify-center overflow-hidden rounded-xl border border-line bg-page">
-        {hasImage ? (
-          <img
-            src={resolveImageUrl(equipment.image)}
-            alt={equipment.name}
-            className="max-h-64 w-full object-contain"
-            onError={() => setImageFailed(true)}
-          />
-        ) : (
+      <ImageWithFallback
+        src={equipment.image}
+        alt={equipment.name}
+        className="mb-5 flex min-h-40 items-center justify-center overflow-hidden rounded-xl border border-line bg-page"
+        imageClassName="max-h-64 w-full object-contain"
+        fallback={(
           <div className="flex flex-col items-center gap-2 py-10 text-ink-muted">
             <ImageOff className="h-8 w-8" />
             <span className="text-xs">Изображение отсутствует</span>
           </div>
         )}
-      </div>
+      />
 
       <div className="mb-5">
         <p className="text-xs uppercase tracking-wider text-ink-muted">

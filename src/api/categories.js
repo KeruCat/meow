@@ -1,31 +1,21 @@
-import { request } from "./http";
+import { apiClient } from "./http";
 
-export async function getCategories({ signal } = {}) {
-  const response = await request("/categories", { signal });
-  return response.json();
-}
-
-export async function createCategory(data) {
-  const response = await request("/categories", { method: "POST", body: data });
-  return response.json();
-}
-//все
-export async function updateCategory(id, data) {
-  const response = await request(`/categories/${id}`, {
-    method: "PUT",
-    body: data,
-  });
-  return response.json();
-}
-//оперделенные
-export async function patchCategory(id, changes) {
-  const response = await request(`/categories/${id}`, {
-    method: "PATCH",
-    body: changes,
-  });
-  return response.json();
+export function getCategories({ signal } = {}) {
+  return apiClient.get("/categories", { signal });
 }
 
-export async function deleteCategory(id) {
-  await request(`/categories/${id}`, { method: "DELETE" });
+export function createCategory(data) {
+  return apiClient.post("/categories", data);
+}
+
+export function updateCategory(id, data) {
+  return apiClient.put(`/categories/${encodeURIComponent(id)}`, data);
+}
+
+export function patchCategory(id, changes) {
+  return apiClient.patch(`/categories/${encodeURIComponent(id)}`, changes);
+}
+
+export function deleteCategory(id) {
+  return apiClient.delete(`/categories/${encodeURIComponent(id)}`);
 }

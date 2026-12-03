@@ -6,7 +6,7 @@ import EquipmentForm from "../Components/Admin/Equipment/EquipmentForm";
 import Loader from "../Components/Status/Loader";
 import ErrorMessage from "../Components/Status/ErrorMessage";
 import { useCategories } from "../hooks/useCategories";
-import { createEquipment } from "../api/equipment";
+import { equipmentApi } from "../api";
 
 function AdminEquipmentPage() {
   const categoriesState = useCategories();
@@ -21,7 +21,7 @@ function AdminEquipmentPage() {
     setCreatedNotice("");
 
     try {
-      const created = await createEquipment(values);
+      const created = await equipmentApi.createEquipment(values);
       setCreatedNotice(`Товар «${created.name}» успешно добавлен.`);
       return true;
     } catch (err) {

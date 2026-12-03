@@ -10,7 +10,7 @@ import Loader from "../Components/Status/Loader";
 import ErrorMessage from "../Components/Status/ErrorMessage";
 import { useEquipment } from "../hooks/useEquipment";
 import { useCategories } from "../hooks/useCategories";
-import { createCategory, updateCategory, deleteCategory } from "../api/categories";
+import { categoriesApi } from "../api";
 import { iconNames } from "../data/categoryIcons";
 import { getCategoryStats } from "../utils/categoryStats";
 
@@ -69,12 +69,12 @@ function AdminCategoriesPage() {
 
     try {
       if (formState.mode === "add") {
-        const created = await createCategory(values);
+        const created = await categoriesApi.createCategory(values);
 
         setCategories((prev) => [...prev, created]);
         setNotice("Категория добавлена");
       } else {
-        const updated = await updateCategory(formState.category.id, values);
+        const updated = await categoriesApi.updateCategory(formState.category.id, values);
 
         setCategories((prev) => prev.map((category) => (category.id === updated.id ? updated : category)));
         setNotice("Изменения сохранены");
@@ -96,7 +96,7 @@ function AdminCategoriesPage() {
     setActionError("");
 
     try {
-      await deleteCategory(deleteTarget.id);
+      await categoriesApi.deleteCategory(deleteTarget.id);
 
       setCategories((prev) => prev.filter((category) => category.id !== deleteTarget.id));
       setDeleteTarget(null);
