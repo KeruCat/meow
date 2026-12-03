@@ -11,7 +11,7 @@ const EMPTY_FORM = {
 };
 
 const inputClassName =
-  "mt-2 w-full rounded-lg border border-line bg-page px-3 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-accent focus:ring-2 focus:ring-accent/15 disabled:cursor-not-allowed disabled:opacity-60";
+  "mt-2 w-full rounded-lg border border-line bg-page px-3 py-2.5 text-base text-ink sm:text-sm outline-none transition placeholder:text-ink-muted/60 focus:border-accent focus:ring-2 focus:ring-accent/15 disabled:cursor-not-allowed disabled:opacity-60";
 
 function validate(values, categories) {
   const errors = {};

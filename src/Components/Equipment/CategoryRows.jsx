@@ -1,11 +1,15 @@
 import CategoryRow from "./CategoryRow";
-import { categories } from "../../data/categories";
 
-function CategoryRows() {
+function CategoryRows({ equipment = [], categories = [] }) {
   return (
     <>
-      {categories.map(({ name, icon }) => (
-        <CategoryRow key={name} name={name} icon={icon} />
+      {categories.map((category) => (
+        <CategoryRow
+          key={category.id}
+          name={category.name}
+          icon={category.icon}
+          equipment={equipment}
+        />
       ))}
     </>
   );

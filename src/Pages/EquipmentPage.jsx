@@ -10,6 +10,7 @@ import EquipmentGrid from "../Components/Catalog/EquipmentGrid";
 import Loader from "../Components/Status/Loader";
 import ErrorMessage from "../Components/Status/ErrorMessage";
 import { useEquipment } from "../hooks/useEquipment";
+import { useCategories } from "../hooks/useCategories";
 import {
   DEFAULT_FILTERS,
   countActiveFilters,
@@ -26,7 +27,16 @@ function filtersFromUrl(search, category) {
 }
 
 function EquipmentPage({ eyebrow, title }) {
-  const { equipment, loading, error, reload } = useEquipment();
+  const equipmentState = useEquipment();
+  const categoriesState = useCategories();
+  const { equipment } = equipmentState;
+  const { categories } = categoriesState;
+  const loading = equipmentState.loading || categoriesState.loading;
+  const error = equipmentState.error || categoriesState.error;
+  const reload = useCallback(() => {
+    equipmentState.reload();
+    categoriesState.reload();
+  }, [equipmentState.reload, categoriesState.reload]);
 
   const [searchParams] = useSearchParams();
   const urlSearch = searchParams.get("search") ?? "";
@@ -57,7 +67,12 @@ function EquipmentPage({ eyebrow, title }) {
   }
 
   const filterPanel = (
-    <FilterPanel filters={filters} onChange={updateFilters} onReset={resetFilters} />
+    <FilterPanel
+      filters={filters}
+      onChange={updateFilters}
+      onReset={resetFilters}
+      categories={categories}
+    />
   );
 
   return (

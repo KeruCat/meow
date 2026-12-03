@@ -144,7 +144,7 @@ function AdminEquipmentListPage() {
           <select
             value={category}
             onChange={(event) => setCategory(event.target.value)}
-            className="w-full appearance-none rounded-lg border border-line bg-card px-3 py-2.5 pr-9 text-sm text-ink outline-none transition-colors focus:border-accent"
+            className="min-h-11 w-full appearance-none rounded-lg border border-line bg-card px-3 py-2.5 pr-9 text-base text-ink outline-none transition-colors focus:border-accent sm:text-sm"
           >
             <option value="all">Все категории</option>
             {categories.map((item) => (

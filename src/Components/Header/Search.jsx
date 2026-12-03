@@ -23,11 +23,11 @@ function Search() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Поиск оборудования"
-        className="min-w-0 flex-1 bg-card px-4 py-2 text-sm text-ink outline-none placeholder:text-ink-muted/60"
+        className="min-h-11 min-w-0 flex-1 bg-card px-4 py-2 text-base text-ink outline-none placeholder:text-ink-muted/60 sm:text-sm"
       />
       <button
         type="submit"
-        className="flex items-center gap-2 bg-accent px-4 text-sm font-medium text-page transition-colors hover:bg-accent-dim"
+        className="flex min-h-11 items-center gap-2 bg-accent px-4 text-sm font-medium text-page transition-colors hover:bg-accent-dim"
       >
         <SearchIcon className="h-4 w-4" />
         Найти

@@ -25,7 +25,8 @@ function ConfirmDialog({
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-lg border border-line px-4 py-2 text-sm text-ink transition-colors hover:border-accent hover:text-accent"
+          disabled={busy}
+          className="rounded-lg border border-line px-4 py-2 text-sm text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
         >
           {cancelLabel ?? (onConfirm ? "Отмена" : "Понятно")}
         </button>

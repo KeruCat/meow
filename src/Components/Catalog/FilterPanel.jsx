@@ -1,9 +1,8 @@
 import FilterGroup from "./FilterGroup";
-import { categories } from "../../data/categories";
 import { countActiveFilters } from "../../utils/catalog";
 
 const inputClass =
-  "w-full rounded-lg border border-line bg-page px-3 py-2 text-sm text-ink outline-none placeholder:text-ink-muted/60 focus:border-accent";
+  "w-full rounded-lg border border-line bg-page px-3 py-2 text-base text-ink sm:text-sm outline-none placeholder:text-ink-muted/60 focus:border-accent";
 
 const dayOptions = [
   { value: "", label: "Любой срок" },
@@ -12,7 +11,7 @@ const dayOptions = [
   { value: "3", label: "3 суток" }
 ];
 
-function FilterPanel({ filters, onChange, onReset }) {
+function FilterPanel({ filters, onChange, onReset, categories = [] }) {
   const activeCount = countActiveFilters(filters);
 
   function toggleCategory(name) {

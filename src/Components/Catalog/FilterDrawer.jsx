@@ -5,6 +5,8 @@ function FilterDrawer({ open, onClose, resultsCount, children }) {
   useEffect(() => {
     if (!open) return;
 
+    const previousOverflow = document.body.style.overflow;
+
     function handleKeyDown(e) {
       if (e.key === "Escape") onClose();
     }
@@ -14,7 +16,7 @@ function FilterDrawer({ open, onClose, resultsCount, children }) {
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [open, onClose]);
 
@@ -29,7 +31,7 @@ function FilterDrawer({ open, onClose, resultsCount, children }) {
     >
       <div className="absolute inset-0 bg-black/70" onClick={onClose}></div>
 
-      <div className="absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-page">
+      <div className="absolute inset-y-0 left-0 flex w-[min(86%,22rem)] flex-col bg-page shadow-2xl">
         <div className="flex justify-end border-b border-line px-4 py-3">
           <button
             type="button"

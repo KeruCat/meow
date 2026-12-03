@@ -62,11 +62,13 @@ function EquipmentCard({ id, name, category, image, pricePerDay, available, tota
 
           <button
             type="button"
-            disabled={!isAvailable}
-            className="inline-flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md border border-accent px-2 text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-page disabled:cursor-not-allowed disabled:border-line disabled:text-ink-muted/40 disabled:hover:bg-transparent"
+            disabled
+            title="Страница бронирования пока находится в разработке"
+            aria-label={`Бронирование временно недоступно: ${name}`}
+            className="inline-flex h-9 min-w-0 flex-1 cursor-not-allowed items-center justify-center gap-1.5 rounded-md border border-line px-2 text-xs font-medium text-ink-muted/60"
           >
             <CalendarCheck className="h-3.5 w-3.5 shrink-0" />
-            <span className="truncate">Забронировать</span>
+            <span className="truncate">Скоро бронирование</span>
           </button>
         </div>
       </div>

@@ -12,7 +12,7 @@ const columns = [
 
 function BookingTable({ bookings, equipmentById, busyId, onAction, onOpen, emptyText }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-line bg-card">
+    <div role="region" aria-label="Таблица бронирований" tabIndex={0} className="max-w-full overflow-x-auto overscroll-x-contain rounded-xl border border-line bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
       <table className="w-full min-w-[960px] text-sm">
         <thead className="text-xs uppercase tracking-wider text-ink-muted">
           <tr>

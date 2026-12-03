@@ -1,9 +1,10 @@
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function CategoryCard({ name, image, href }) {
   return (
-    <a
-      href={href}
+    <Link
+      to={href}
       className="group overflow-hidden rounded-xl border border-line bg-card transition-colors hover:border-accent"
     >
       <div className="aspect-[5/4] overflow-hidden bg-card">
@@ -18,7 +19,7 @@ function CategoryCard({ name, image, href }) {
         <span className="text-sm font-semibold text-ink">{name}</span>
         <ArrowRight className="h-4 w-4 text-ink-muted transition-transform group-hover:translate-x-0.5" />
       </div>
-    </a>
+    </Link>
   );
 }
 

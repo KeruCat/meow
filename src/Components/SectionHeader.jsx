@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function SectionHeader({ eyebrow, title, linkText, href }) {
   return (
@@ -12,13 +13,13 @@ function SectionHeader({ eyebrow, title, linkText, href }) {
         </h2>
       </div>
 
-      <a
-        href={href}
+      <Link
+        to={href}
         className="hidden items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-ink sm:flex"
       >
         {linkText}
         <ArrowRight className="h-3.5 w-3.5"/>  
-      </a>
+      </Link>
     </div>
   );
 }
